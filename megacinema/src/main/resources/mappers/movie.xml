@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.megacinema.DAO.MovieDAO">
+	
+	<select id="top5">
+		SELECT m.id, m.title, m.poster, m.description, COUNT(rs.id) AS tickets_sold
+		FROM movie m
+		JOIN schedule s ON s.movie_id = m.id
+		JOIN reservation r ON r.schedule_id = s.id
+		JOIN reservation_seat rs ON rs.reservation_id = r.id
+		GROUP BY m.id, m.title
+		ORDER BY tickets_sold DESC
+		LIMIT 5;
+	</select>
+	
+	<select id="list">
+		select * from movie
+	</select>
+	
+	<select id="detail">
+		select * from movie
+		where id = #{id}
+	</select>
+	
+	<insert id="insert">
+		insert into movie (title, description, poster, runtime)
+		value (#{title}, #{description}, #{poster}, #{runtime})
+	</insert>
+	
+	<delete id="delete">
+		delete from movie
+		where id = #{id}
+	</delete>
+	
+</mapper>

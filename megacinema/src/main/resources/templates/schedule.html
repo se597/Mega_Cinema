@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${movie.title}">제목</title>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+<h2 th:text="${movie.title}">제목 출력</h2>
+<input type="hidden" id="movieId" th:value="${movie.id}">
+<input type="hidden" id="showdate">
+
+<!-- 날짜 버튼 영역 -->
+<div>
+	<span th:each="date : ${dates}">
+		<button type="button"
+		        th:text="${date.show_date}"
+		        th:attr="data-date=${date.show_date}"
+		        class="date-btn">
+		</button>
+	</span>
+</div>
+
+<!-- 시간 버튼 나올 영역 -->
+<div id="time-container"></div>
+
+<script>
+$(document).ready(function () {
+	  // 날짜 버튼 누르면 시간 버튼 생성
+	  $('.date-btn').click(function () {
+	    const selectedDate = $(this).data('date');
+	    const movieId = $("#movieId").val();
+
+	    $("#showdate").val(selectedDate); // 선택한 날짜 저장
+
+	    $.ajax({
+	      url: '/schedule/time/' + movieId + '/' + selectedDate,
+	      type: 'GET',
+	      success: function (times) {
+	        let html = '';
+	        times.forEach(time => {
+	          html += `
+	          	<div style="display: inline-block; margin-right: 10px; text-align: center;">
+	        		<button type="button" class="time-btn" data-time="${time.show_time}" data-name="${time.id}">${time.show_time}</button>
+	        		<div style="margin-top: 5px;">${time.name}</div>
+				</div>`;
+	          	
+	        });
+	        $('#time-container').html(html);
+	      },
+	      error: function () {
+	        alert("시간 정보를 불러오지 못했어요!");
+	      }
+	    });
+	  });
+
+	  // 동적으로 생성된 버튼 클릭 처리 (이벤트 위임)
+	  $('#time-container').on('click', '.time-btn', function () {
+	    const selectedTime = $(this).data('time');
+	    const selectedDate = $("#showdate").val();
+	    const movieId = $("#movieId").val();
+	    const theater = $(this).data('name');
+
+	    const url = `/seat?movieId=${movieId}&showDate=${selectedDate}&showTime=${selectedTime}&theater=${theater}`;
+	    location.href = url;
+	  });
+	});
+</script>
+
+</body>
+</html>

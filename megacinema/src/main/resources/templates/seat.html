@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+<h2 th:text="${theater.name}"></h2>
+<form method="post" action="/seat">
+<table>
+  <tbody>
+    <tr th:each="r : ${#numbers.sequence(1, theater.total_row)}">
+      <td th:each="c : ${#numbers.sequence(1, theater.total_cols)}">
+        <input type="checkbox"
+               th:name="seat"
+               th:value="${r + '-' + c}"
+               th:disabled="${reservedKeys.contains(r + '-' + c)}" />
+               <!-- th:disabled="${#lists.contains(overseat, {'seat_rows': r, 'seat_cols': c})}" -->
+      </td>
+    </tr>
+  </tbody>
+  <input type="hidden" name="theater_id" th:value="${theater.id}" />
+  <input type="hidden" name="schedule_id" th:value="${schedule}" />
+</table>
+<button type="submit">예약</button>
+</form>
+</body>
+</html>

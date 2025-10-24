@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="~{header}">
+
+<div th:replace="header/header :: navbar"></div>
+
+<div th:each="movie : ${movies}">
+	<div>
+    	<div><img th:src="@{/images/{file}(file=${movie.poster})}" width="213px" height="305px" alt="포스터 이미지"></div>
+		<div th:text="${movie.title}"></div>
+        <a th:href="@{/detail/{id}(id=${movie.id})}">예매하기</a>
+	</div>
+</div>
+
+</html>

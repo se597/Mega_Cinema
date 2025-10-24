@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+<form method="post" action="/movieadd" enctype="multipart/form-data">
+<div>
+<label>포스터 이미지</label>
+<input type="file" name="file">
+</div>
+<div>
+<label>타이틀</label>
+<input type="text" name="title">
+</div>
+<div>
+<label>상영시간</label>
+<input type="number" name="runtime">분
+</div>
+<div>
+<label>설명</label>
+<textarea name="description"></textarea>
+</div>
+<input type="submit" value="등록"> 
+</form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form action="/user/update" method="post">
+<input type="hidden" name="id" th:value="${user.id}">
+<div th:text="${user.userid}"></div>
+<div>비밀번호 변경<input type="password" name="passwd"><input type="button" value="비밀번호 변경" onclick="changepwd()"> </div>
+<div>비밀번호 확인<input type="password" name="passwd"><input type="button" value="검사" onclick="cheekpwd()"> </div>
+<div>이름<input type="text" name="name" th:value="${user.name}"> </div>
+<div>이메일<input type="text" name="email" th:value="${user.email}"> </div>
+<button>변경</button>
+</form>
+</body>
+</html>

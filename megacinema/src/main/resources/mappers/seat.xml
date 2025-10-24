@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.megacinema.DAO.SeatDAO">
+	<select id="overseat" parameterType="int" resultType="com.example.megacinema.DTO.SeatDTO">
+    	SELECT s.id, s.seat_rows, s.seat_cols
+    	FROM reservation_seat rs
+    	JOIN reservation r ON rs.reservation_id = r.id
+    	JOIN seat s ON rs.seat_id = s.id
+    	WHERE r.schedule_id = #{schedule_id}
+	</select>
+	
+	<select id="search_id">
+		select id
+		from seat
+		where seat_rows = #{row}
+		and seat_cols = #{col}
+		and theater_id = #{id}
+	</select>
+	
+</mapper>

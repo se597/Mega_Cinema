@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<div th:fragment="navbar">
+	<div><a href="/">MegaCinemA</a> <a href="/mypage">마이페이지</a></div>
+
+	<div th:if="${session.name != null}">
+		<a th:text="${session.name}" href="/edit_user"></a> 님 환영합니다. <a href="/logout">로그아웃</a>
+	</div>
+	<!-- 세션에 username이 없을 때 -->
+	<div th:if="${session.name == null}">
+		<a href="/login">로그인</a>
+	</div>
+</div>
+</html>

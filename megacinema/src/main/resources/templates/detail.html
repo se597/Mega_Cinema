@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+오호 여기까지 오셨군요<br>
+<div><img th:src="@{/images/{file}(file=${dto.poster})}" width="213px" height="305px" alt="포스터 이미지"></div>
+제목: <a th:text="${dto.title}" /><br>
+상영시간 <a th:text="${dto.runtime}" />분
+<div th:text="${dto.description}" />
+<br><br>
+<a th:href="@{/schedule/{id}(id=${dto.id})}">예매하기</a>
+</body>
+</html>

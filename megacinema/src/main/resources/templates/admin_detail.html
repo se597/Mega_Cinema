@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+<div><img th:src="@{/images/{file}(file=${movie.poster})}" width="213px" height="305px" alt="포스터 이미지"></div>
+제목: <a th:text="${movie.title}" /><br>
+상영시간 <a th:text="${movie.runtime}" />분
+<div th:text="${movie.description}" />
+<input type="button" th:onclick="|location.href='/movie/delete/${movie.id}'|" value="영화삭제">
+<br><br>
+<form action="schedule/add" method="post" id="form1">
+	<input type="hidden" name="movie_id" th:value="${movie.id}">
+	<select id="theater" name="theater">
+		<option th:each="theater : ${theaters}" 
+		        th:value="${theater.id}" 
+		        th:text="${theater.name}"></option>
+	</select>
+	<input type="date" name="show_date">
+	<input type="time" name="show_time">
+	<input type="button" class="add-btn" value="추가">
+</form>
+
+
+
+상영관 / 상영 날짜 /상영 시간
+<table>
+<tr th:each="date_time : ${date_times}">
+	<td th:text="${'상영관: ' + date_time.name +' / 상영날짜: ' + date_time.show_date + ' / 상영시간: ' + date_time.show_time}"></td>
+	<td><input type="button" class="delete-btn" th:attr="data-id=${date_time.id}" value="삭제"></td>
+</tr>
+</table>
+
+<script>
+document.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.dataset.id;
+        fetch(`http://localhost/schedule/delete/${id}`, {
+        	method: 'delete'
+        })
+        .then (response => {
+        	if(response.ok){
+	       		alert('삭제 완료!');
+                location.reload();
+        	} else {
+        		alert('삭제 실패');
+        	}
+        })
+        .catch (error => {
+        	console.log('error 발생:', error);
+        	alert('오류 발생');
+        })
+    });
+});
+
+document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+    	const form = document.getElementById('form1');
+    	const formData = new FormData(form);
+    	
+        fetch('http://localhost/schedule/add', {
+        	method: 'post',
+        	body: formData
+        	
+        })
+        .then (response => {
+        	if(response.ok){
+                location.reload();
+        	} else {
+        		alert('추가 실패');
+        	}
+        })
+        .catch (error => {
+        	console.log('error 발생:', error);
+        	alert('오류 발생');
+        })
+    });
+});
+</script>
+</body>
+</html>

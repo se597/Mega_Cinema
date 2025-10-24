@@ -1,0 +1,239 @@
+/* 레이아웃 */
+.content-wrap {
+  max-width: 860px;
+  margin: 32px auto;
+  padding: 0 16px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #111827;
+}
+
+.content-loading {
+  margin: 80px auto;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* 게시글 카드 */
+.post-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.post-header {
+  margin-bottom: 16px;
+}
+
+.post-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 50px;
+}
+
+.post-meta button {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.post-meta button:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.break {
+  flex-basis: 100%; /* flex 안에서 줄바꿈 강제 */
+  height: 0;
+}
+
+.post-author {
+  font-weight: 600;
+  color: #374151;
+}
+
+.dot {
+  opacity: 0.5;
+}
+
+.post-body {
+  margin-top: 16px;
+  line-height: 1.8;
+  color: #1f2937;
+  white-space: pre-wrap; /* 줄바꿈 유지 */
+}
+
+/* 댓글 섹션 */
+.reply-section {
+  margin-top: 28px;
+}
+
+.reply-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: #111827;
+}
+
+/* 댓글 입력 박스 */
+.reply-box {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.04);
+  margin-bottom: 16px;
+}
+
+.reply-box textarea {
+  width: 95%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.reply-box textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+}
+
+.reply-box button {
+  align-self: start;
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .05s ease, background .15s ease;
+}
+
+.reply-box button:hover {
+  background: #4f46e5;
+}
+.reply-box button:active {
+  transform: translateY(1px);
+}
+
+/* 비활성화 상태 */
+.reply-box.disabled textarea {
+  background: #f9fafb;
+  color: #9ca3af;
+}
+.reply-box.disabled button {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* 댓글 리스트 */
+.reply-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.reply-item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: background .15s ease;
+}
+.reply-item:hover {
+  background: #fafafa;
+}
+
+.reply-head {
+  justify-content: flex-end;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.reply-author {
+  font-weight: 700;
+  color: #111827;
+}
+
+.reply-date {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.reply-content {
+  margin: 0;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.reply-empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 12px 0;
+}
+
+.back-btn {
+  display: block;         /* 블록으로 만들어야 중앙 정렬 가능 */
+  margin: 20px auto 0;    /* auto로 좌우 중앙 정렬 */
+  padding: 10px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  transition: background .15s ease, transform .05s ease;
+}
+
+.back-btn:hover {
+  background: #4f46e5;
+}
+
+.back-btn:active {
+  transform: translateY(1px);
+}
+
+/* 반응형 */
+@media (max-width: 520px) {
+  .post-title { font-size: 1.35rem; }
+  .reply-box { grid-template-columns: 1fr; }
+  .reply-box button { width: 100%; }
+}

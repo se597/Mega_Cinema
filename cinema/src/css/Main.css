@@ -1,0 +1,72 @@
+.movie-container {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 10px;
+  scroll-behavior: smooth;
+}
+
+.movie-card {
+  flex: 0 0 auto; /* 가로 스크롤 가능하게 */
+  width: 358px; /* 포스터 폭에 맞춤 */
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.03);
+}
+
+.movie-card img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.movie-card h3 {
+  font-size: 1.1rem;
+  margin: 8px 0 4px;
+}
+
+.movie-card .description {
+  font-size: 0.9rem;
+  color: #555;
+  max-height: 48px;
+  overflow-y: auto;       /* 내용 많으면 내부 스크롤 */
+  padding-right: 6px;
+}
+
+.description::-webkit-scrollbar {width: 6px; }
+.description::-webkit-scrollbar-thumb{
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+.reserve-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background-color: #ff4d4f;
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.reserve-btn:hover {
+  background-color: #e63946;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 20px 10px;
+  padding-left: 10px;
+  border-left: 5px solid #ff4d4f; /* 포인트 컬러 */
+  color: #333;
+}

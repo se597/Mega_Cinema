@@ -1,0 +1,140 @@
+:root{
+  --bg:#f9fafb;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#2563EB;
+  --ring:rgba(37,99,235,.35);
+  --border:#e5e7eb;
+  --radius:14px;
+}
+
+body { background: var(--bg); }
+
+.reservation-page{
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.page-header{
+  display:flex; align-items:end; justify-content:space-between;
+  margin-bottom: 12px;
+}
+.page-header h2{ margin:0; font-size:1.4rem; }
+.page-header .sub{ color: var(--muted); font-size:.95rem; }
+
+.detail-card{
+  display:grid;
+  grid-template-columns: 358px 1fr; /* 포스터 기준 */
+  gap: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  padding: 14px;
+}
+
+.poster img{
+  width: 100%;
+  aspect-ratio: 358/512;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.info{ display: grid; gap: 12px; }
+
+.title{
+  margin: 6px 0 2px;
+  font-size: 1.25rem;
+}
+
+.meta{ display:grid; gap:8px; }
+.meta .label{ color: var(--muted); min-width:72px; display:inline-block; }
+.meta .value{ font-weight:600; }
+
+.seats{ display:grid; gap:8px; }
+.seats-title{ font-weight:600; }
+.seat-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  display:inline-block;
+  padding:6px 10px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  font-size:.92rem;
+}
+
+/* === 버튼 높이 균일화 === */
+.actions{
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  align-items:center;              /* stretch 방지 */
+  flex-wrap:wrap;
+}
+
+.btn,
+a.btn{
+  display:inline-flex;             /* 내용 기준 자동 크기 */
+  align-items:center;
+  justify-content:center;
+  height:44px;                     /* ← 고정 높이 */
+  padding:0 16px;                  /* 높이는 고정, 가로만 패딩 */
+  line-height:1;                   /* 폰트로 인한 높이 차이 제거 */
+  box-sizing:border-box;           /* 보더 포함 */
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--text);
+  text-decoration:none;            /* <a> 밑줄 제거 */
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+  transition: background .15s, transform .1s, box-shadow .15s, border-color .15s;
+}
+.btn:active{ transform:translateY(1px); }
+
+.btn-primary{
+  background: var(--primary);
+  color:#fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover{ background:#1e40af; border-color:#1e40af; }
+.btn-ghost:hover{ background:#f3f4f6; }
+
+/* === 좌석 칩 세로 늘어짐 방지 === */
+.seat-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;              /* 칩 세로 중앙 정렬 */
+}
+
+.chip{
+  display:inline-flex;             /* 내용 높이에 종속 X */
+  align-items:center;
+  justify-content:center;
+  height:40px;                     /* 일정한 칩 높이 */
+  padding:0 12px;                  /* 가로 패딩만 */
+  line-height:1;                   /* 폰트 라인 높이 영향 제거 */
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.06);
+}
+
+
+
+/* 로딩 */
+.loading{ color: var(--muted); text-align:center; margin-top: 40px; }
+
+/* 반응형 */
+@media (max-width: 860px){
+  .detail-card{ grid-template-columns: 1fr; }
+  .poster{ max-width: 358px; }
+}

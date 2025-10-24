@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+마이페이지 입니다만?<br>
+<h2 th:text="${name} + '  님의 예매 목록'">제목 출력</h2> <a href="edit_user">내정보수정</a>
+<div th:each="movie : ${detail}">
+	<div>
+		<div><img th:src="@{/images/{file}(file=${movie.poster})}" width="213px" height="305px" alt="포스터 이미지"></div>
+		<div th:text="'영화 제목: '+ ${movie.title}"></div>
+		<div th:text="'상영날짜: '+ ${movie.show_date}"></div>
+		<div th:text="'상영시간: '+ ${movie.show_time}"></div>
+		<a th:href="@{/reservationdetail/{id}(id=${movie.id})}">예매 정보보기</a>
+	</div>
+</div>
+</body>
+</html>

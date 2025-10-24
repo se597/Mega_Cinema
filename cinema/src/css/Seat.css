@@ -1,0 +1,141 @@
+:root{
+  --bg:#f9fafb;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#2563EB;
+  --ring:rgba(37,99,235,.25);
+  --border:#e5e7eb;
+  --radius:14px;
+}
+
+body { background: var(--bg); }
+
+.seat-page{
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 20px;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.title{ margin: 0 0 16px; font-size: 1.5rem; }
+
+.seat-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  padding: 16px;
+}
+
+/* 상단 스크린 바 */
+.screen{
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .12em;
+  padding: 8px 0 12px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* 좌석 테이블 */
+.seat-table{
+  margin: 0 auto;             /* 중앙 정렬 */
+  border-collapse: separate;
+  border-spacing: 8px;         /* 좌석 간격 */
+}
+
+/* 접근성용 input 숨기고, label로 커스텀 */
+.seat input{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seat{
+  display: inline-block;
+  width: 36px;                 /* 체크박스 크게 */
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f3f4f6;         /* available */
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+
+.seat:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,0,0,.08);
+  border-color: #cbd5e1;
+}
+
+/* 선택됨 */
+.seat-checked{
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* 예약 완료(비활성) */
+.seat-disabled{
+  background: #e5e7eb;
+  border-color: #d1d5db;
+  cursor: not-allowed;
+  position: relative;
+  overflow: hidden;
+}
+.seat-disabled::after{
+  content:"";
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.06) 0 6px, rgba(0,0,0,.02) 6px 12px);
+}
+
+/* 범례 */
+.legend{
+  display: flex; gap: 16px; justify-content: center; align-items: center;
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 12px;
+}
+.legend .dot{
+  display:inline-block; width:14px; height:14px; border-radius:4px; margin-right:6px; vertical-align:middle; border:1px solid var(--border);
+}
+.legend .available{ background:#f3f4f6; }
+.legend .selected{ background: var(--primary); border-color: var(--primary); }
+.legend .soldout{ background:#e5e7eb; }
+
+/* 버튼 영역: 중앙 정렬 & 나란히 */
+.actions{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* 버튼 공통 */
+.btn{
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .12s;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+.btn:active{ transform: translateY(1px); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.btn-primary{
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.btn-primary:hover{ background:#1e40af; border-color:#1e40af; }
+.btn-ghost:hover{ background:#f3f4f6; }
+.btn[disabled]{ opacity:.6; cursor:not-allowed; }
+
+/* 로딩 */
+.loading{ color:#6b7280; text-align:center; margin-top: 40px; }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.megacinema.DAO.ReservationDAO">
+
+	<insert id="insert1">
+		insert into reservation (user_id, schedule_id) VALUES (#{user}, #{schedule})
+	</insert>
+
+	<insert id="insert2">
+		INSERT INTO reservation_seat (reservation_id, seat_id)
+		values (#{reservation_id}, #{seat_id})
+	</insert>
+	
+	<select id="detail">
+		select r.id, m.title, s.show_date, s.show_time, t.name, m.poster
+		from reservation r
+		join schedule s on r.schedule_id = s.id
+		join  theater t on s.theater_id = t.id
+		join movie m on s.movie_id = m.id
+		where r.user_id = #{id}
+	</select>
+	
+	<select id="reservation_detail">
+		select distinct r.id, m.title, s.show_date, s.show_time, t.name, m.poster
+		from reservation r
+		join schedule s on r.schedule_id = s.id
+		join  theater t on s.theater_id = t.id
+		join movie m on s.movie_id = m.id
+		join reservation_seat rs on r.id = rs.reservation_id
+		join seat sit on rs.seat_id = sit.id
+		where r.id = #{id}
+	</select>
+	
+	<select id="seat">
+		select sit.seat_rows, sit.seat_cols, sit.id
+		from reservation r
+		join reservation_seat rs on r.id = rs.reservation_id
+		join seat sit on rs.seat_id = sit.id
+		where r.id = #{id}
+	</select>
+</mapper>

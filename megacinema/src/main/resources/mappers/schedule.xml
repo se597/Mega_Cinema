@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.megacinema.DAO.ScheduleDAO">
+	<select id="showdate">
+		select DISTINCT show_date
+		from schedule
+		where movie_id = #{id} and show_date >= curdate()
+	</select>
+	
+	<select id="showtime" >
+		SELECT DISTINCT s.id, s.show_time, t.name, t.id theater_id
+		FROM schedule s
+		join theater t on t.id = s.theater_id
+		WHERE s.show_date = #{date} and s.movie_id = #{movieId} and s.show_time >= curtime() and s.show_date >= curdate()
+		ORDER BY s.show_time
+	</select>
+	
+	<select id="select_id">
+		select DISTINCT id
+		from schedule
+		where show_date = #{date}
+		and show_time = #{time}
+		and movie_id = #{movieId}
+		and theater_id = #{theater_id}
+	</select>
+	
+	<select id="dateandtime" resultType="com.example.megacinema.DTO.ScheduleDTO">
+		SELECT DISTINCT s.show_time show_time, t.name name, s.show_date show_date, s.id id
+		FROM schedule s
+		join theater t on t.id = s.theater_id
+		WHERE s.movie_id = #{movieId}
+		ORDER BY s.show_date
+	</select>
+	
+	<delete id="delete">
+		delete from schedule
+		where id = #{id}
+	</delete>
+	
+	<insert id="insert">
+		insert into schedule (movie_id, theater_id, show_date, show_time)
+		value (#{movie_id}, #{theater_id}, #{show_date}, #{show_time})
+	</insert>
+</mapper>

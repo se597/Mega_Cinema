@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.megacinema.DAO.BoardDAO">
+	<select id="list">
+		select b.id, b.title, b.content, u.name, b.date
+		from board b
+		join user u on b.user_id = u.id 
+		order by b.id desc
+	</select>
+	
+	<select id="notice">
+		select n.id, n.title, n.content, u.name, n.date
+		from notice n
+		join user u on n.user_id = u.id
+		order by n.id desc
+	</select>
+	
+	<insert id="insert">
+		insert into board
+		(user_id, title, content)
+		values (#{user_id}, #{title}, #{content})
+	</insert>
+	
+	<insert id="insert2">
+		insert into notice
+		(user_id, title, content)
+		values (#{user_id}, #{title}, #{content})
+	</insert>
+	
+	<select id="content">
+		select b.id, b.title, b.content, u.name, b.date, u.id user_id
+		from board b
+		join user u on b.user_id = u.id 
+		where b.id = #{id}
+	</select>
+	
+	<select id="noticed">
+		select b.id, b.title, b.content, u.name, b.date
+		from notice b
+		join user u on b.user_id = u.id 
+		where b.id = #{id}
+	</select>
+	
+	<select id="reply">
+		select r.id, r.content, u.name, r.date
+		from reply r
+		join user u on r.user_id = u.id
+		where r.board_id = #{id}
+	</select>
+	
+	<insert id="newreply">
+		insert into reply
+		(user_id, content, board_id)
+		values (#{user_id}, #{content}, #{id})
+	</insert>
+	
+	<delete id="deletecontent">
+		delete from board
+		where id = #{id}
+	</delete>
+	
+	<delete id="deletenotice">
+		delete from notice
+		where id = #{id}
+	</delete>
+	
+	<update id="edit1">
+		update board
+		set title = #{title},
+			content = #{content}		
+		where id = #{id}
+	</update>
+	
+	<update id="edit2">
+		update notice
+		set title = #{title},
+			content = #{content}		
+		where id = #{id}
+	</update>
+	
+</mapper>

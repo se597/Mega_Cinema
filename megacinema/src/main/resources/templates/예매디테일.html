@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:inline="text">
+<img  th:src="@{/images/{file}(file=${dto.poster})}" width="213px" height="305px" alt="포스터 이미지"><br />
+제목: [[${dto.title}]]<br />
+[[${dto.show_date}]] / [[${dto.show_time}]] <br />
+[[${dto.name}]] <br />
+</div>
+예매 좌석
+<a th:each="row : ${seat}">
+	[ [[${row.seat_rows}]] - [[${row.seat_cols}]] ]
+</a>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* 레이아웃 컨테이너 */
+.admin-page {
+  max-width: 1280px;        /* 가운데 정렬 + 넓이 제한 */
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* 상단 헤더 + 버튼 정렬 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+  padding: 10px 14px;
+  background: #111827;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  transition: transform .15s ease, box-shadow .15s ease, background .2s;
+}
+.btn-primary:hover { transform: translateY(-1px); background:#0b1220; }
+.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+
+/* 바둑판 그리드 */
+.movie-grid {
+  display: grid;
+  /* 358px 카드가 화면에 가능한 만큼 들어가게 */
+  grid-template-columns: repeat(auto-fill, minmax(358px, 1fr));
+  gap: 24px;
+}
+
+/* 카드 */
+.movie-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.movie-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.16);
+}
+
+/* 포스터: 카드 폭에 딱 맞춤 (358px 기준) */
+.movie-card img {
+  width: 100%;               /* 카드 폭 = 포스터 폭 */
+  aspect-ratio: 358 / 512;   /* 비율 유지 (지원 안되면 height:auto 가 대체) */
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* 텍스트들 */
+.movie-card h3 {
+  margin: 10px 6px 6px;
+  font-size: 1.05rem;
+}
+.movie-card .description {
+  margin: 0 6px 8px;
+  color: #555;
+  font-size: .92rem;
+  line-height: 1.4;
+  max-height: 3.8em;         /* 2~3줄 정도로 컷 */
+  overflow: hidden;
+}
+
+/* 상세 버튼 */
+.detail-btn {
+  display: inline-block;
+  margin: 0 6px 6px;
+  padding: 8px 12px;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: .92rem;
+  transition: background .15s ease, transform .1s ease;
+}
+.detail-btn:hover { background: #1e40af; transform: translateY(-1px); }
+
+.empty { color:#666; margin-top: 24px; }

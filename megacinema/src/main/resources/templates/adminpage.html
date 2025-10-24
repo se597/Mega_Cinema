@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:replace="header/header :: navbar"></div>
+<input type="button" onclick="location.href='/addform'" value="영화 추가">
+<div th:each="movie : ${movies}">
+	<div>
+    	<div><img th:src="@{/images/{file}(file=${movie.poster})}" width="213px" height="305px" alt="포스터 이미지"></div>
+		<div th:text="${movie.title}"></div>
+        <a th:href="@{/admin_detail/{id}(id=${movie.id})}">상세보기</a>
+	</div>
+</div>
+</body>
+</html>
